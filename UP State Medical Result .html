@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Result - U.P. State Medical Faculty</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .main-wrapper {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        /* --- Portal Search Page Styles --- */
+        .portal-header {
+            padding: 20px 25px 10px;
+            background-color: #fff;
+        }
+
+        .portal-header h1 {
+            color: #449d7b;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .breadcrumb {
+            background-color: #f5f5f5;
+            padding: 10px 25px;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .breadcrumb a {
+            color: #1a2a99;
+            text-decoration: none;
+        }
+
+        .content-padding {
+            padding: 20px 25px;
+        }
+
+        .info-box {
+            background-color: #e6f4fc;
+            border: 1px solid #bce0f5;
+            padding: 15px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: #0b2e8a;
+        }
+
+        .info-box .red-highlight {
+            color: #d92323;
+            font-weight: bold;
+        }
+
+        .form-container {
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+
+        .form-title {
+            background-color: #e6f4fc;
+            padding: 15px 18px;
+            font-size: 20px;
+            color: #111;
+            border-bottom: 1px solid #bce0f5;
+        }
+
+        .form-row {
+            padding: 18px;
+            background-color: #f2eae8;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .dropdown-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        select, input[type="text"] {
+            padding: 10px 12px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 15px;
+            background-color: #fff;
+            outline: none;
+        }
+
+        select {
+            width: 140px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .search-btn-wrapper {
+            padding: 18px;
+            background-color: #fff;
+        }
+
+        .search-btn {
+            background-color: #00bcd4;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #0097a7;
+        }
+
+        .error-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffebee;
+            border: 1px solid #ffcdd2;
+            color: #c62828;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* --- REALISTIC MARKSHEET STYLES (Plain White Background, No Watermark) --- */
+        #marksheetPaper {
+            display: none;
+            background-color: #ffffff;
+            padding: 30px 40px;
+            margin-top: 30px;
+            border-top: 5px solid #1a3c6e;
+            position: relative;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .ms-top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ms-logo {
+            width: 85px;
+            height: 85px;
+            border: 1px solid #777;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 5px;
+            background: #fff;
+        }
+
+        .ms-title-center {
+            text-align: center;
+            flex: 1;
+            font-family: Arial, sans-serif;
+        }
+
+        .ms-title-center h2 {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .ms-sub-heading {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ms-student-info {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ms-student-info table {
+            border-collapse: collapse;
+        }
+
+        .ms-student-info td {
+            padding: 3px 6px 3px 0;
+            vertical-align: top;
+        }
+
+        .ms-info-label {
+            width: 150px;
+        }
+
+        .ms-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 5px;
+        }
+
+        .ms-table th, .ms-table td {
+            border: 1px solid #444;
+            padding: 4px 6px;
+        }
+
+        .ms-table th {
+            text-align: center;
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+
+        .sub-col {
+            font-weight: bold;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .words-row td {
+            font-size: 11px;
+            padding: 6px;
+        }
+
+        .result-pass-box {
+            width: 170px;
+            margin: 20px auto;
+            border: 2px solid #000;
+            padding: 6px 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 15px;
+            background: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .barcode-area {
+            margin-top: 40px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .barcode-img {
+            height: 50px;
+            width: 180px;
+            background: repeating-linear-gradient(
+                90deg,
+                #000 0px, #000 2px,
+                #fff 2px, #fff 4px,
+                #000 4px, #000 5px,
+                #fff 5px, #fff 8px,
+                #000 8px, #000 11px,
+                #fff 11px, #fff 13px,
+                #000 13px, #000 14px,
+                #fff 14px, #fff 17px
+            );
+        }
+
+        .ms-bottom-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+        }
+
+        .date-section p {
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .signatory {
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        @media print {
+            body { background: #fff; }
+            .portal-header, .breadcrumb, .info-box, .form-container, .search-btn-wrapper {
+                display: none !important;
+            }
+            .main-wrapper {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+            #marksheetPaper {
+                margin: 0;
+                padding: 15px;
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="portal-header">
+        <h1>Examination Result</h1>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> &nbsp;/&nbsp; Examination Result
+    </div>
+
+    <div class="content-padding">
+        <div class="info-box">
+            <p>LINK FOR THE RE-EVALUATION OF ANSWER BOOKLETS - <span class="red-highlight">Click here to Apply</span></p>
+            <p>DURING 10.12.2026 TO 15.12.2026.</p>
+            <p>FOR ANY HELP CONTACT - Mobile No. 9119970281 (Timing 10:00 AM to 05:00 PM) / support.scrutiny@upsmfac.org</p>
+        </div>
+
+        <div class="info-box">
+            <p class="red-highlight" style="font-weight: normal;">QCI Ratings: Click here to view the Rating of all Nursing & Paramedical Institutes</p>
+        </div>
+
+        <div class="info-box">
+            <p>RESULT OF SEPTEMBER, 2026 EXAMINATION IS AVAILABLE NOW.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-title">
+                Search by Month & Year of Examination Held-In with Candidate Name
+            </div>
+
+            <div class="form-row">
+                <label>Select the Month & Year of Examination</label>
+                <div class="dropdown-group">
+                    <select id="examMonth">
+                        <option value="December">December</option>
+                        <option value="September" selected>September</option>
+                        <option value="June">June</option>
+                        <option value="March">March</option>
+                    </select>
+                    <select id="examYear">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label>Candidate's Name</label>
+                <input type="text" id="candidateName" placeholder="Please Enter Name">
+            </div>
+
+            <div class="search-btn-wrapper">
+                <button class="search-btn" onclick="showMarksheet()">Search Result</button>
+            </div>
+        </div>
+
+        <div id="errorMsg" class="error-msg"></div>
+
+        <!-- REALISTIC FULL MARKSHEET -->
+        <div id="marksheetPaper">
+            <div class="ms-top-header">
+                <div class="ms-logo">
+                    U.P. STATE<br>MEDICAL<br>FACULTY
+                </div>
+                <div class="ms-title-center">
+                    <h2>UTTAR PRADESH STATE MEDICAL FACULTY<br>LUCKNOW</h2>
+                </div>
+                <div style="width: 85px;"></div>
+            </div>
+
+            <div class="ms-sub-heading">
+                MARKSHEET OF DIPLOMA IN GENERAL NURSING & MIDWIFERY (SECOND YEAR) EXAMINATION
+            </div>
+
+            <div class="ms-student-info">
+                <table>
+                    <tr>
+                        <td class="ms-info-label">Name of Student</td>
+                        <td>:</td>
+                        <td><strong>AGRIM SINGH</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Mother's Name</td>
+                        <td>:</td>
+                        <td>SMT. SMITA SINGH</td>
+                    </tr>
+                    <tr>
+                        <td>Father's Name</td>
+                        <td>:</td>
+                        <td>SRI AMAN J SINGH</td>
+                    </tr>
+                    <tr>
+                        <td>Examination held in</td>
+                        <td>:</td>
+                        <td>SEPTEMBER - 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Training Centre</td>
+                        <td>:</td>
+                        <td>S.G. INSTITUTE OF NURSING, BAREILLY [ 1103 ]</td>
+                    </tr>
+                </table>
+            </div>
+
+            <table class="ms-table">
+                <thead>
+                    <tr>
+                        <th colspan="2" style="width: 50%;">Subject</th>
+                        <th style="width: 15%;">Max.<br>Marks</th>
+                        <th style="width: 15%;">Min.<br>Marks</th>
+                        <th style="width: 15%;">Marks<br>Obtained</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Subject I -->
+                    <tr>
+                        <td rowspan="3" class="center bold" style="width: 5%;">I</td>
+                        <td rowspan="3" class="sub-col">MEDICAL SURGICAL NURSING - I</td>
+                        <td>Theory</td>
+                        <td class="center">75</td>
+                        <td class="center">38</td>
+                        <td class="center">39</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">25</td>
+                        <td class="center">13</td>
+                        <td class="center">19</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">58</td>
+                    </tr>
+
+                    <!-- Subject II -->
+                    <tr>
+                        <td rowspan="3" class="center bold">II</td>
+                        <td rowspan="3" class="sub-col">MEDICAL SURGICAL NURSING - II</td>
+                        <td>Theory</td>
+                        <td class="center">75</td>
+                        <td class="center">38</td>
+                        <td class="center">49</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">25</td>
+                        <td class="center">13</td>
+                        <td class="center">18</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">67</td>
+                    </tr>
+
+                    <!-- Subject III -->
+                    <tr>
+                        <td rowspan="6" class="center bold">III</td>
+                        <td rowspan="6" class="sub-col">MENTAL HEALTH NURSING</td>
+                        <td>Theory</td>
+                        <td class="center">75</td>
+                        <td class="center">38</td>
+                        <td class="center">40</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">25</td>
+                        <td class="center">13</td>
+                        <td class="center">18</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">58</td>
+                    </tr>
+                    <tr>
+                        <td>O & P</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">30</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">32</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">62</td>
+                    </tr>
+
+                    <!-- Subject IV -->
+                    <tr>
+                        <td rowspan="6" class="center bold">IV</td>
+                        <td rowspan="6" class="sub-col">CHILD HEALTH NURSING</td>
+                        <td>Theory</td>
+                        <td class="center">75</td>
+                        <td class="center">38</td>
+                        <td class="center">45</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">25</td>
+                        <td class="center">13</td>
+                        <td class="center">19</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">64</td>
+                    </tr>
+                    <tr>
+                        <td>O & P</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">30</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">31</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">61</td>
+                    </tr>
+
+                    <!-- Subject V -->
+                    <tr>
+                        <td rowspan="3" class="center bold">V</td>
+                        <td rowspan="3" class="sub-col">MEDICAL SURGICAL NURSING</td>
+                        <td>O & P</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">32</td>
+                    </tr>
+                    <tr>
+                        <td>Term Marks</td>
+                        <td class="center">50</td>
+                        <td class="center">25</td>
+                        <td class="center">31</td>
+                    </tr>
+                    <tr class="bold">
+                        <td>Total</td>
+                        <td class="center">100</td>
+                        <td class="center">-</td>
+                        <td class="center">63</td>
+                    </tr>
+
+                    <!-- Grand Total -->
+                    <tr class="bold">
+                        <td colspan="3" class="right">Grand Total</td>
+                        <td class="center">700</td>
+                        <td class="center">-</td>
+                        <td class="center">433</td>
+                    </tr>
+                    <tr class="words-row">
+                        <td colspan="6">Total Marks Obtained in Words : FOUR HUNDRED THIRTY THREE</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="result-pass-box">
+                RESULT : PASS
+            </div>
+
+            <div class="barcode-area">
+                <div class="barcode-img"></div>
+            </div>
+
+            <div class="ms-bottom-footer">
+                <div class="date-section">
+                    <p>Dated &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19 December 2026</p>
+                </div>
+                <div class="signatory">
+                    Secretary<br>
+                    U.P. STATE MEDICAL FACULTY<br>
+                    LUCKNOW
+                </div>
+            </div>
+            <!-- Disclaimer completely removed as requested -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function showMarksheet() {
+        const name = document.getElementById('candidateName').value.trim().toLowerCase();
+        const month = document.getElementById('examMonth').value;
+        const year = document.getElementById('examYear').value;
+        const marksheet = document.getElementById('marksheetPaper');
+        const errorMsg = document.getElementById('errorMsg');
+
+        marksheet.style.display = 'none';
+        errorMsg.style.display = 'none';
+
+        if (name === "") {
+            errorMsg.innerText = "Kripya Candidate ka Naam likhein!";
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        if (name === "agrim singh" && month === "September" && year === "2026") {
+            marksheet.style.display = 'block';
+            setTimeout(() => {
+                marksheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        } else {
+            errorMsg.innerText = `Sorry! "${name}" ka result ${month} ${year} mein nahi mila. Kripya Name "Agrim Singh", Month "September", Year "2026" select karein.`;
+            errorMsg.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
